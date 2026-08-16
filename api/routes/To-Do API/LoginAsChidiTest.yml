@@ -1,0 +1,26 @@
+info:
+  name: LoginAsChidiTest
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/v1/auth/login
+  body:
+    type: form-urlencoded
+    data:
+      - name: name
+        value: Chidiadi Test
+      - name: email
+        value: chiditest@gmail.com
+      - name: password
+        value: password123
+      - name: password_confirmation
+        value: password123
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

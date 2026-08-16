@@ -1,0 +1,19 @@
+info:
+  name: Check me route
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/v1/auth/me
+  body:
+    type: form-urlencoded
+  auth:
+    type: bearer
+    token: 2|jKLaD7hrApiDJ4fFlhQbpAqRzgLrW7MI6546DTjv3087e39e
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

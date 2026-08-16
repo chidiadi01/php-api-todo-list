@@ -1,0 +1,26 @@
+---
+title: "API Stucture"
+description: "How it's meant to work"
+---
+The API is structured in four major parts.
+
+```mermaid
+flowchart TD
+    API["Todo API"]
+
+    API --> AUTH["Authentication"]
+    API --> USERS["Users"]
+    API --> TODOS["Todos"]
+    API --> NOTIFICATIONS["Notifications"]
+```
+
+| Path | Description |
+| --- | --- |
+| `/api/auth` | - `POST /api/auth/login` — Login users<br/>- `POST /api/auth/logout` — Logout users<br/>- `POST /api/auth/register` — Register new users<br/>- `POST /api/auth/refresh` — Refresh access token |
+| `/api/users` | - `GET /api/users` — List users<br/>- `POST /api/users` — Create user (admin)<br/>- `GET /api/users/{userId}` — Get user by ID<br/>- `PUT /api/users/{userId}` — Update user by ID<br/>- `DELETE /api/users/{userId}` — Delete user by ID<br/>- `GET /api/users/{userId}/todos` — Get todos for a user<br/>- `GET /api/users/{userId}/owned-todos` — Get owned todos<br/>- `GET /api/users/{userId}/shared-todos` — Get todos shared with user |
+| `/api/todos` | - `GET /api/todos` — List todos<br/>- `POST /api/todos` — Create todo lists<br/>- `GET /api/todos/{todoId}` — Get todo by ID<br/>- `PUT /api/todos/{todoId}` — Update todo by ID<br/>- `DELETE /api/todos/{todoId}` — Delete todo by ID<br/>- `GET /api/todos/{todoId}/shares` — List who has access<br/>- `GET /api/todos/{todoId}/shares/{userId}` — Get share info for a user<br/>- `POST /api/todos/{todoId}/shares/{userId}` — Share todo with a user<br/>- `DELETE /api/todos/{todoId}/shares/{userId}` — Revoke access |
+| `/api/notifications` | - `GET /api/notifications` — List notifications<br/>- `GET /api/notifications/{notificationId}` — Get notification by ID<br/>- `PATCH /api/notifications/{notificationId}/read` — Mark single as read<br/>- `PATCH /api/notifications/read-all` — Mark all as read |
+```mermaid
+
+
+

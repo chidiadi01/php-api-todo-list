@@ -1,0 +1,871 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "To-do API",
+        "description": "A simple API that creates, updates and deletes a to-do list and has users.",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/users": {
+            "get": {
+                "summary": "Get all users",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "List of users",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/User"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No users found",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a new user",
+                "description": "This is to be done by an admin user, and is a protected route. The admin user must be logged in and have a valid JWT token to access this route with this method.",
+                "parameters": [],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "User succesfully created",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/{userId}": {
+            "get": {
+                "summary": "Get a user by ID",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Details of the user",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "Update a user by ID",
+                "description": "This can only be done by the admin or the user himself.",
+                "parameters": [],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of users",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete a user by ID",
+                "description": "This can only be done by an admin or the user himself.",
+                "parameters": [],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "User succesfully deleted"
+                    }
+                }
+            }
+        },
+        "/api/users/{userId}/todos": {
+            "get": {
+                "summary": "Get all todos for a user",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "List of todos",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/{userId}/owned-todos": {
+            "get": {
+                "summary": "Get all todos owned by a user",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "List of todos",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/{userId}/shared-todos": {
+            "get": {
+                "summary": "Get all todos shared with a user",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "List of todos",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        },
+        "/api/todos": {
+            "get": {
+                "summary": "Get all todos",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "List of todos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/TodoList"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a new todo",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "To-do list created",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        },
+        "/api/todos/{todoId}": {
+            "get": {
+                "summary": "Get a todo by ID",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Todo details",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TodoList"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "Update a todo by ID",
+                "description": "Only owners can do this. Users shared to can only view to-do lists.",
+                "parameters": [],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "To do succesfully updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TodoList"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete a todo by ID",
+                "description": "Only owners can do this. Users shared to do not have this permission.",
+                "parameters": [],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Todo succesfully deleted",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        },
+        "/api/todos/{todoId}/shares": {
+            "get": {
+                "summary": "Get a list of who has access to this todo list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "List of users",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/User"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/todos/{todoId}/shares/{userId}": {
+            "get": {
+                "summary": "Get information about a specific share",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Information about how a specific todo was shared with the user",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TodoShare"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Share a todo list with a user",
+                "description": "This can only be done by the owner of the to-do list. You can share your to-do list with a particular user, or share it with everyone. To share it with everyone, use the user with id 00000000-0000-0000-0000-000000000000. This is a special user that represents everyone.",
+                "parameters": [],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Access granted to user",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TodoShare"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Remove a user's access to a todo list",
+                "description": "This action can only be performed by the to-do list owner",
+                "parameters": [],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Access succesfully revoked from user",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        },
+        "/api/notifications": {
+            "get": {
+                "summary": "Get all notifications for a user",
+                "description": "",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "List of notifications",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Notification"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Notifications could not be loaded",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Unable to load notifications at this time."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/notifications/{notificationId}": {
+            "get": {
+                "summary": "Get a notification by ID",
+                "description": "",
+                "parameters": [],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Notification details",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Notification"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/notifications/{notificationId}/read": {
+            "patch": {
+                "summary": "Mark a notification as read",
+                "description": "",
+                "parameters": [],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NotificationReadRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Notification marked as read",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Notification"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/notifications/read-all": {
+            "patch": {
+                "summary": "Mark all notifications as read",
+                "description": "",
+                "parameters": [],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NotificationReadRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "All notifications marked as read",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Notification"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/login": {
+            "post": {
+                "summary": "Login a user",
+                "description": "",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "User succesfully logged in",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoginResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Invalid credentials",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/logout": {
+            "post": {
+                "summary": "Logout a user",
+                "description": "",
+                "parameters": [],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User succesfully logged out",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/register": {
+            "post": {
+                "summary": "Register a new user",
+                "description": "",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateUser"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "User succesfully registered",
+                        "content": {
+                            "application/json": {}
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/refresh": {
+            "post": {
+                "summary": "Refresh a user's JWT token",
+                "description": "Issue a new access token using a valid refresh token.",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RefreshTokenRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "New JWT token issued",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RefreshTokenResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid refresh token request",
+                        "content": {
+                            "application/json": {}
+                        }
+                    },
+                    "401": {
+                        "description": "Refresh token expired or invalid",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        },
+        "schemas": {
+            "User": {
+                "type": "object",
+                "description": "The user object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "ID of user. Will be UUID",
+                        "example": "34983e43-3895-ac43-3cd5-82738263cf8b"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Full name of the user",
+                        "example": "Chidiadi Anyanwu"
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Email of the user",
+                        "example": "chidiadi01@outlook.com"
+                    }
+                }
+            },
+            "CreateUser": {
+                "type": "object",
+                "description": "The user object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "ID of user. Will be UUID",
+                        "example": "34983e43-3895-ac43-3cd5-82738263cf8b"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Full name of the user",
+                        "example": "Chidiadi Anyanwu"
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Email of the user",
+                        "example": "chidiadi01@outlook.com"
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "Password of the user",
+                        "example": "skfjh8r4nJJdjkJFnKLJKJj21!</.df.wef/4.5/f3.4t34/dKde/"
+                    }
+                }
+            },
+            "TodoItem": {
+                "type": "object",
+                "description": "This is a particular task in the to-do list",
+                "properties": {
+                    "id": {
+                        "type": "number",
+                        "description": "ID of the to-do item. Should be 4 digits",
+                        "example": 1234
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "The title of that item",
+                        "example": "Tomatoes"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Description of the item",
+                        "example": "5 baskets of tomato for stew"
+                    },
+                    "completed": {
+                        "type": "boolean",
+                        "description": "This marks whether the task is done or not",
+                        "example": "true"
+                    }
+                }
+            },
+            "TodoList": {
+                "type": "object",
+                "description": "A to-do list",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "ID of the to-do list. 4 digits.",
+                        "example": "1234"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "The title of the to-do list",
+                        "example": "Shopping List"
+                    },
+                    "owner": {
+                        "type": "object",
+                        "description": "The user who is the owner of the to-do list",
+                        "$ref": "#/components/schemas/User"
+                    },
+                    "dateCreated": {
+                        "type": "string",
+                        "description": "The date the to-do list was created. ISO 8601 format",
+                        "example": "2026-08-01T21:17:00Z"
+                    },
+                    "dateModified": {
+                        "type": "string",
+                        "description": "The date the to-do list was last modified. ISO 8601 format",
+                        "example": "2026-08-01T21:17:00Z"
+                    },
+                    "todoItems": {
+                        "type": "array",
+                        "description": "The items in the to-do list",
+                        "items": {
+                            "$ref": "#/components/schemas/TodoItem"
+                        }
+                    }
+                }
+            },
+            "TodoShare": {
+                "type": "object",
+                "description": "This is a share of a to-do list with a user. It says who has access to a to-do list.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "ID of the share object, a 4 digit number.",
+                        "example": 1234
+                    },
+                    "todoId": {
+                        "type": "string",
+                        "description": "The ID of the to-do list that is being shared",
+                        "example": "1234"
+                    },
+                    "owner": {
+                        "type": "object",
+                        "description": "The user who owns the to-do list",
+                        "$ref": "#/components/schemas/User"
+                    },
+                    "sharedWith": {
+                        "type": "object",
+                        "description": "The user who has access to the to-do list",
+                        "$ref": "#/components/schemas/User"
+                    },
+                    "dateShared": {
+                        "type": "string",
+                        "description": "The date the to-do list was shared with the user. ISO 8601 format",
+                        "example": "2026-08-01T21:17:00Z"
+                    }
+                }
+            },
+            "Notification": {
+                "type": "object",
+                "description": "This is a notification object. It is used to notify users of changes to their to-do lists.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "ID of the notification object, a 4 digit number.",
+                        "example": 1234
+                    },
+                    "userId": {
+                        "type": "string",
+                        "description": "The ID of the user who is being notified",
+                        "example": "34983e43-3895-ac43-3cd5-82738263cf8b"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "The type of notification. Can be 'access_granted' or 'access_revoked' or 'info'. The info type is for notifications like a to-do list being added to, removed from, completed, or deleted.",
+                        "enum": [
+                            "access_granted",
+                            "access_revoked",
+                            "info"
+                        ],
+                        "example": "info"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "The title of the notification",
+                        "example": "To-do 'Shopping List' list updated"
+                    },
+                    "message": {
+                        "type": "string",
+                        "description": "The message of the notification",
+                        "example": "The to-do list 'Shopping List' has been completed."
+                    },
+                    "todoId": {
+                        "type": "string",
+                        "description": "The ID of the to-do list that the notification is about",
+                        "example": "1234"
+                    },
+                    "dateCreated": {
+                        "type": "string",
+                        "description": "The date the notification was created. ISO 8601 format",
+                        "example": "2026-08-01T21:17:00Z"
+                    },
+                    "isRead": {
+                        "type": "boolean",
+                        "description": "Whether the notification has been read or not",
+                        "example": "false"
+                    },
+                    "dateRead": {
+                        "type": "string",
+                        "description": "The date the notification was read. ISO 8601 format",
+                        "example": "2026-08-01T21:17:00Z"
+                    }
+                }
+            },
+            "LoginRequest": {
+                "type": "object",
+                "description": "This is the request body for the login endpoint.",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "The email of the user",
+                        "example": "user@example.com"
+                    },
+                    "password": {
+                        "type": "string",
+                        "format": "password",
+                        "description": "The password of the user",
+                        "example": "password123"
+                    }
+                }
+            },
+            "NotificationReadRequest": {
+                "type": "object",
+                "description": "Request body for marking notification(s) as read.",
+                "properties": {
+                    "isRead": {
+                        "type": "boolean",
+                        "description": "Should be true to mark the notification(s) as read.",
+                        "example": true
+                    }
+                },
+                "required": [
+                    "isRead"
+                ]
+            },
+            "LoginResponse": {
+                "type": "object",
+                "description": "This is the response body for the login endpoint.",
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "description": "The JWT token for the user",
+                        "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+                    }
+                }
+            },
+            "RefreshTokenRequest": {
+                "type": "object",
+                "description": "Request body for refreshing a JWT access token.",
+                "properties": {
+                    "refreshToken": {
+                        "type": "string",
+                        "description": "The refresh token issued at login or token refresh time.",
+                        "example": "d29yZC1nbG9waGVyLXNlY3JldC1yZWZyZXNoLXRva2Vu"
+                    }
+                },
+                "required": [
+                    "refreshToken"
+                ]
+            },
+            "RefreshTokenResponse": {
+                "type": "object",
+                "description": "Response body for a successful refresh token request.",
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "description": "The new JWT access token.",
+                        "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+                    },
+                    "refreshToken": {
+                        "type": "string",
+                        "description": "A new refresh token, if your API rotates refresh tokens.",
+                        "example": "bmV3LXJlZnJlc2gtdG9rZW4tZXhhbXBsZS1zdHJpbmc"
+                    }
+                }
+            }
+        }
+    }
+}
