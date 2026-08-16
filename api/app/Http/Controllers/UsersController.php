@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class UsersController extends Controller
 {
@@ -27,28 +28,32 @@ class UsersController extends Controller
     /**
      * Display the specified resource.
      */
-  public function show(User $user, Request $request)
-  {
-      $this->authorize('view', $user);
+    public function show(User $user)
+    {
+        $this->authorize('view', $user);
 
-      return response()->json($user);
-  }
+        return response()->json($user);
+    }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, User $user)
     {
-        $user = User::findOrFail($id);
+        // authorize general update (admin or self)
+        $this->authorize('update', $user);
 
         $data = $request->validate([
             'name' => 'sometimes|string|max:255',
-            'email' => 'sometimes|email|unique:users,email,' . $id . ',id',
+
+
+            'email' => ['sometimes', 'email', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => 'sometimes|string|min:8|confirmed',
             'is_admin' => 'sometimes|boolean',
         ]);
 
         if (array_key_exists('is_admin', $data)) {
+            // only admins can change admin status
             $this->authorize('assignAdmin', $user);
         }
 
