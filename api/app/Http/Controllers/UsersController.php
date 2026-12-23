@@ -14,7 +14,12 @@ class UsersController extends Controller
      */
     public function index()
     {
-        //
+        /**
+         * This policy method 'viewAny' ensures only admins can view all users         * through this method
+         */
+        $this->authorize('viewAny', User::class);
+
+        return response()->json(User::all());
     }
 
     /**
@@ -22,7 +27,11 @@ class UsersController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        /**
+         * This policy method 'viewAny' ensures only admins can create a user
+         * through this method
+         */
+        $this->authorize('viewAny', User::class);
     }
 
     /**

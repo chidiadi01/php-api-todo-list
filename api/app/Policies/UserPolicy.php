@@ -10,6 +10,14 @@ class UserPolicy
     use HandlesAuthorization;
 
     /**
+     * Determine whether the actor can view the full user collection.
+     */
+    public function viewAny(?User $actor): bool
+    {
+        return $actor !== null && $actor->is_admin;
+    }
+
+    /**
      * Determine whether the actor can view the given user.
      */
     public function view(?User $actor, User $user): bool
